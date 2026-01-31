@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{font-family:Inter}
+.heading{font-family:Space Grotesk}
+
+.gradient-bg{
+background:linear-gradient(135deg,#0f0f23,#1a1a3e,#0d0d1a)
+}
+
+.glass{
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(16px);
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.skill-bar{
+transition:width 1.2s ease-out;
+background:linear-gradient(90deg,#6366f1,#8b5cf6);
+}
+
+.project-card{
+transition:.35s;
+}
+.project-card:hover{
+transform:translateY(-10px);
+box-shadow:0 25px 50px rgba(99,102,241,.25);
+}
+
+.tag{
+padding:4px 10px;
+background:#eef2ff;
+border-radius:999px;
+font-weight:600;
+color:#4f46e5;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+  transition: all .25s ease;
+}
+
+.nav-link:hover {
+  color: #4f46e5;
+}
+
+/* underline animation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg,#6366f1,#a855f7);
+  transition: width .25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ACTIVE SECTION STYLE */
+.nav-link.active {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+/* reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* skill card hover */
+.glass:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(99,102,241,.18);
+  transition: all .3s ease;
+}
+
+/* animated bar shine */
+.skill-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: rgba(255,255,255,.35);
+  transform: skewX(-20deg);
+  animation: shine 2.5s infinite;
+}
+
+@keyframes shine {
+  0% { left: -40%; }
+  100% { left: 120%; }
+}
+
+
+</style>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="bg-white/90 backdrop-blur shadow sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo -->
+      <a href="#top"
+         class="heading text-xl font-bold text-indigo-600 hover:scale-105 transition">
+        Portfolio
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex gap-8 items-center font-medium text-gray-700">
+
+        <a href="#about" class="nav-link">About</a>
+
+        <a href="#internship" class="nav-link">Internship</a>
+
+        <a href="#skills" class="nav-link">Skills</a>
+
+        <a href="#projects" class="nav-link">Projects</a>
+
+        <a href="#contact" class="nav-link">Contact</a>
+
+      </div>
+
+      <!-- Right -->
+      <div class="flex items-center gap-4">
+
+        <span id="navName"
+              class="hidden sm:block font-semibold text-gray-700"></span>
+
+        <button onclick="logout()"
+          class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300 transition">
+          Logout
+        </button>
+
+        <!-- Mobile menu button -->
+        <button onclick="toggleMenu()" class="md:hidden text-2xl">
+          ☰
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+         class="hidden md:hidden pb-4 flex flex-col gap-4 font-medium text-gray-700">
+
+      <a href="#about" class="nav-link" onclick="toggleMenu()">About</a>
+      <a href="#internship" class="nav-link" onclick="toggleMenu()">Internship</a>
+      <a href="#skills" class="nav-link" onclick="toggleMenu()">Skills</a>
+      <a href="#projects" class="nav-link" onclick="toggleMenu()">Projects</a>
+      <a href="#contact" class="nav-link" onclick="toggleMenu()">Contact</a>
+
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="gradient-bg text-white py-20">
+<div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row gap-10 items-center">
+
+<div id="avatar"
+class="w-36 h-36 rounded-full bg-indigo-500 flex items-center justify-center text-5xl font-bold">
+U
+</div>
+
+<div>
+<h1 id="userName" class="heading text-4xl font-bold mb-2"></h1>
+<p class="text-indigo-200 text-lg mb-3">
+Computer Science Engineer 
+</p>
+
+<p id="userEmail" class="text-indigo-300"></p>
+
+<div class="flex flex-wrap gap-3 mt-4">
+<span class="px-4 py-2 bg-white/10 rounded-full">Full-Stack Developer</span>
+<span class="px-4 py-2 bg-white/10 rounded-full">Backend Specialist</span>
+<span class="px-4 py-2 bg-white/10 rounded-full">Mern Stack</span>
+<span class="px-4 py-2 bg-white/10 rounded-full"> AI Enthusiast</span>
+</div>
+</div>
+
+</div>
+</section>
+
+
+
+<!-- ===== ABOUT ME — INTERACTIVE ===== -->
+<section id="about" class="max-w-6xl mx-auto px-6 py-14">
+
+  <!-- heading -->
+  <div class="flex items-center gap-4 mb-8">
+    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 
+                flex items-center justify-center text-xl text-white shadow-lg">
+      👋
+    </div>
+    <h2 class="heading text-3xl font-bold text-gray-800">About Me</h2>
+  </div>
+
+  <!-- card -->
+  <div class="group relative overflow-hidden rounded-2xl bg-white shadow-xl border border-gray-100">
+
+    <!-- glow hover bg -->
+    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/0 via-purple-500/0 to-pink-500/0
+                group-hover:from-indigo-500/5 group-hover:via-purple-500/5 group-hover:to-pink-500/5
+                transition duration-500"></div>
+
+    <div class="relative p-10 grid md:grid-cols-2 gap-10">
+
+      <!-- left text -->
+      <div class="space-y-5 text-gray-700 text-lg leading-relaxed">
+
+        <p>
+          I am a <span class="font-semibold text-indigo-600">B.Tech Computer Science student</span>
+          and backend-focused developer passionate about building scalable APIs,
+          real-time systems, and AI-powered platforms.
+        </p>
+
+        <p>
+          I specialize in <span class="font-semibold">Node.js, Express, MongoDB, and MySQL</span>
+          and have built production-style systems including marketplaces,
+          interview AI platforms, and modular backend architectures.
+        </p>
+
+        <p>
+          I enjoy solving real-world problems through system design,
+          microservices, and clean backend architecture.
+        </p>
+
+      </div>
+
+      <!-- right highlights -->
+      <div class="grid sm:grid-cols-2 gap-5">
+
+        <div class="p-6 rounded-xl bg-indigo-50 hover:bg-indigo-100 transition">
+          <div class="text-2xl mb-2">⚙️</div>
+          <h3 class="font-semibold mb-1">Backend Systems</h3>
+          <p class="text-sm text-gray-600">
+            REST APIs, auth, role systems, DB design
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-purple-50 hover:bg-purple-100 transition">
+          <div class="text-2xl mb-2">🤖</div>
+          <h3 class="font-semibold mb-1">AI Platforms</h3>
+          <p class="text-sm text-gray-600">
+            AI interview + emotion analysis apps
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-emerald-50 hover:bg-emerald-100 transition">
+          <div class="text-2xl mb-2">🧠</div>
+          <h3 class="font-semibold mb-1">Problem Solving</h3>
+          <p class="text-sm text-gray-600">
+            DSA + system thinking
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-pink-50 hover:bg-pink-100 transition">
+          <div class="text-2xl mb-2">🚀</div>
+          <h3 class="font-semibold mb-1">Production Mindset</h3>
+          <p class="text-sm text-gray-600">
+            Clean code + scalable design
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- tech badges -->
+    <div class="px-10 pb-8 flex flex-wrap gap-3">
+
+      <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium">Node.js</span>
+      <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Express.js</span>
+      <span class="px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">MongoDB</span>
+      <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">MySQL</span>
+      <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">Microservices</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+<!-- INTERNSHIP -->
+<section id="internship" class="max-w-6xl mx-auto px-6 py-12">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center text-xl">💼</div>
+<h2 class="heading text-3xl font-bold">Internship Experience</h2>
+</div>
+
+<div class="glass p-8">
+
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-2xl font-bold">Back-End Intern</h3>
+<p class="text-indigo-600 font-semibold text-xl">
+Flutterflirt (OPC) Pvt. Ltd., Bengaluru
+</p>
+<p class="text-gray-500">May 2025 – Aug 2025 (On-site)</p>
+</div>
+
+
+</div>
+
+<ul class="space-y-3 text-gray-700 text-lg">
+<li>• Collaborated with the development team to enhance backend system performance.</li>
+<li>• Supported platform operations ensuring stability and efficiency.</li>
+<li>• Wrote clean and scalable backend code and participated in reviews.</li>
+<li>• Worked hands-on with real-time backend systems.</li>
+</ul>
+
+<div class="mt-6 border-t pt-6">
+<p class="font-semibold mb-3">Technologies Used:</p>
+
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 bg-green-100 text-green-700 rounded-xl">Node.js</span>
+<span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-xl">Express.js</span>
+<span class="px-4 py-2 bg-cyan-100 text-cyan-700 rounded-xl">MySQL</span>
+<span class="px-4 py-2 bg-emerald-100 text-emerald-700 rounded-xl">MongoDB</span>
+<span class="px-4 py-2 bg-orange-100 text-orange-700 rounded-xl">Git</span>
+<span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-xl">Postman</span>
+<span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-xl">REST APIs</span>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<<!-- TECHNICAL SKILLS -->
+<section id="skills" class="max-w-6xl mx-auto px-6 py-12">
+
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-xl bg-indigo-100 flex items-center justify-center text-xl">⚡</div>
+<h2 class="heading text-3xl font-bold">Technical Skills</h2>
+</div>
+
+<div class="space-y-8">
+
+<!-- Programming Languages -->
+<div class="glass p-8">
+<h3 class="text-xl font-bold mb-6">💻 Programming Languages</h3>
+
+<!-- Java -->
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>Python</span><span class="text-indigo-600">85%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="85%"
+style="width:0%;background:linear-gradient(90deg,#5b5bd6,#7c5ce6)">
+</div>
+</div>
+</div>
+
+<!-- Python -->
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>Java</span><span class="text-indigo-600">70%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="70%"
+style="width:0%;background:linear-gradient(90deg,#4a73d1,#4ea9c7)">
+</div>
+</div>
+</div>
+
+<!-- C -->
+<div>
+<div class="flex justify-between mb-2 font-semibold">
+<span>C</span><span class="text-indigo-600">60%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="60%"
+style="width:0%;background:linear-gradient(90deg,#6b4fd6,#8b5cf6)">
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Web Technologies -->
+<div class="glass p-8">
+<h3 class="text-xl font-bold mb-6">🌐 Web Technologies</h3>
+
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>HTML & CSS</span><span class="text-indigo-600">90%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="90%"
+style="width:0%;background:linear-gradient(90deg,#f97316,#fb923c)">
+</div>
+</div>
+</div>
+
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>JavaScript</span><span class="text-indigo-600">85%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="85%"
+style="width:0%;background:linear-gradient(90deg,#eab308,#facc15)">
+</div>
+</div>
+</div>
+
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>Node.js & Express.js</span><span class="text-indigo-600">88%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="88%"
+style="width:0%;background:linear-gradient(90deg,#22c55e,#4ade80)">
+</div>
+</div>
+</div>
+
+<div>
+<div class="flex justify-between mb-2 font-semibold">
+<span>React</span><span class="text-indigo-600">70%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="70%"
+style="width:0%;background:linear-gradient(90deg,#06b6d4,#67e8f9)">
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Databases -->
+<div class="glass p-8">
+<h3 class="text-xl font-bold mb-6">🗄 Databases</h3>
+
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>MySQL</span><span class="text-indigo-600">87%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="87%"
+style="width:0%;background:linear-gradient(90deg,#4f7bd9,#6ea8ff)">
+</div>
+</div>
+</div>
+
+<div>
+<div class="flex justify-between mb-2 font-semibold">
+<span>MongoDB</span><span class="text-indigo-600">73%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="73%"
+style="width:0%;background:linear-gradient(90deg,#16a34a,#4ade80)">
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Tools -->
+<div class="glass p-8">
+<h3 class="text-xl font-bold mb-6">🛠 Tools & Frameworks</h3>
+
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>Git & GitHub</span><span class="text-indigo-600">90%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="90%"
+style="width:0%;background:linear-gradient(90deg,#f97316,#fb923c)">
+</div>
+</div>
+</div>
+
+<div class="mb-6">
+<div class="flex justify-between mb-2 font-semibold">
+<span>Postman </span><span class="text-indigo-600">85%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="85%"
+style="width:0%;background:linear-gradient(90deg,#6366f1,#818cf8)">
+</div>
+</div>
+</div>
+
+<div>
+<div class="flex justify-between mb-2 font-semibold">
+<span> REST APIs & FastAPI</span><span class="text-indigo-600">78%</span>
+</div>
+<div class="bg-gray-200 h-5 rounded-full overflow-hidden">
+<div class="h-5 rounded-full skill-bar"
+data-w="78%"
+style="width:0%;background:linear-gradient(90deg,#14b8a6,#5eead4)">
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="max-w-6xl mx-auto px-6 py-14">
+<h2 class="heading text-3xl font-bold mb-10">🚀 Featured Projects</h2>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<!-- HelpMate -->
+<div class="rounded-2xl overflow-hidden shadow-lg bg-white hover:-translate-y-2 transition">
+<div class="h-44 flex flex-col items-center justify-center text-white text-center
+bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
+<div class="text-6xl mb-2">🤝</div>
+<div class="text-2xl font-bold">HelpMate</div>
+</div>
+
+<div class="p-6">
+<h3 class="font-bold text-xl mb-3">Hyperlocal Service Marketplace</h3>
+<p class="text-gray-600 mb-4">
+Full-stack hyperlocal marketplace with role-based dashboards for helpers and requesters.
+Secure OTP + JWT auth, real-time Socket.IO chat, optimized MySQL schema.
+</p>
+
+<p class="font-semibold mb-2">Key Features:</p>
+<ul class="text-sm text-gray-600 space-y-1 mb-4">
+<li>• Role-based dashboards (React + Node.js)</li>
+<li>• Transaction-safe task assignment</li>
+<li>• Real-time chat (Socket.IO + JWT)</li>
+<li>• REST APIs for task workflow</li>
+</ul>
+
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full">React</span>
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full">Node.js</span>
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full">MySQL</span>
+<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full">Socket.IO</span>
+<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full">JWT</span>
+</div>
+</div>
+</div>
+
+<!-- EVALUE -->
+<div class="rounded-2xl overflow-hidden shadow-lg bg-white hover:-translate-y-2 transition">
+<div class="h-44 flex flex-col items-center justify-center text-white text-center
+bg-gradient-to-br from-emerald-500 to-cyan-500">
+<div class="text-6xl mb-2">🤖</div>
+<div class="text-2xl font-bold">EVALUE</div>
+</div>
+
+<div class="p-6">
+<h3 class="font-bold text-xl mb-3">AI Mock Interview Platform</h3>
+<p class="text-gray-600 mb-4">
+AI-driven mock interview platform using Node.js + FastAPI microservices,
+OpenCV facial analysis and Groq AI evaluation.
+</p>
+
+<p class="font-semibold mb-2">Key Features:</p>
+<ul class="text-sm text-gray-600 space-y-1 mb-4">
+<li>• Microservices architecture</li>
+<li>• Real-time facial tracking</li>
+<li>• AI question & evaluation</li>
+<li>• Emotion & confidence scoring</li>
+</ul>
+
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full">Node.js</span>
+<span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full">FastAPI</span>
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full">MySQL</span>
+<span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full">OpenCV</span>
+<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full">Groq API</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+
+<!-- ================= WORK EXPERIENCE ================= -->
+<section class="max-w-6xl mx-auto px-6 py-14">
+<h2 class="heading text-3xl font-bold mb-10">💼 Work Experience Projects</h2>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<!-- Hospital Management -->
+<div class="rounded-2xl overflow-hidden shadow-lg bg-white hover:-translate-y-2 transition">
+<div class="h-44 flex flex-col items-center justify-center text-white text-center
+bg-gradient-to-br from-pink-500 to-purple-600">
+<div class="text-6xl mb-2">🏥</div>
+<div class="text-2xl font-bold">Hospital Management</div>
+</div>
+
+<div class="p-6">
+<h3 class="font-bold text-xl mb-3">Hospital Management System</h3>
+<p class="text-gray-600 mb-4">
+Modular backend for doctors, labs, pharmacy, and admin roles with JWT security and REST APIs.
+</p>
+
+<p class="font-semibold mb-2">Key Features:</p>
+<ul class="text-sm text-gray-600 space-y-1 mb-4">
+<li>• Role-based modular architecture</li>
+<li>• JWT authentication middleware</li>
+<li>• Secure REST APIs</li>
+</ul>
+
+
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full">Node.js</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Express.js</span>
+<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full">JWT</span>
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full">MySQL</span>
+</div>
+</div>
+</div>
+
+<!-- Vijayavahini -->
+<div class="rounded-2xl overflow-hidden shadow-lg bg-white hover:-translate-y-2 transition">
+<div class="h-44 flex flex-col items-center justify-center text-white text-center
+bg-gradient-to-br from-amber-500 to-yellow-600">
+<div class="text-6xl mb-2">📰</div>
+<div class="text-2xl font-bold">Vijayavahini</div>
+</div>
+
+<div class="p-6">
+<h3 class="font-bold text-xl mb-3">Digital Newspaper Platform</h3>
+<p class="text-gray-600 mb-4">
+Secure backend services for news content, likes, comments, and video APIs.
+</p>
+
+<p class="font-semibold mb-2">Key Features:</p>
+<ul class="text-sm text-gray-600 space-y-1 mb-4">
+<li>• JWT auth middleware</li>
+<li>• Video content APIs</li>
+<li>• Interactive commenting</li>
+<li>• Optimized DB schema</li>
+</ul>
+
+
+<div class="flex flex-wrap gap-2 text-xs">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full">Node.js</span>
+<span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Express.js</span>
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full">MySQL</span>
+<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full">JWT</span>
+<span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full">REST APIs</span>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+<!-- ===== INTERACTIVE CONTACT FOOTER ===== -->
+<footer id="contact" class="bg-gray-900 text-gray-400 py-12">
+
+  <div class="max-w-6xl mx-auto px-6 text-center">
+
+    <!-- title -->
+    <h3 class="text-2xl font-bold text-white mb-2">Contact Me</h3>
+    <p class="text-gray-500 mb-8">
+      Let’s connect — open to backend, MERN, and AI opportunities
+    </p>
+
+    <!-- contact buttons -->
+    <div class="flex justify-center gap-6 mb-10">
+
+      <!-- GitHub -->
+      <a href="https://github.com/jwitesh07"
+         target="_blank"
+         class="group w-14 h-14 rounded-full bg-white/10 hover:bg-white/20
+                flex items-center justify-center transition
+                hover:scale-110 hover:shadow-lg">
+
+        <svg class="w-7 h-7 text-white group-hover:text-indigo-400 transition"
+             fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 .5A12 12 0 000 12.7c0 5.7 3.7 10.6 8.8 12.3.6.1.8-.3.8-.6v-2.3c-3.6.8-4.4-1.6-4.4-1.6-.6-1.5-1.4-1.9-1.4-1.9-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.9-.3-6-1.5-6-6.5 0-1.4.5-2.6 1.3-3.6-.1-.3-.6-1.7.1-3.5 0 0 1-.3 3.6 1.3a12 12 0 016.6 0C17 4.6 18 4.9 18 4.9c.7 1.8.2 3.2.1 3.5.8 1 1.3 2.2 1.3 3.6 0 5-3.1 6.2-6 6.5.4.4.9 1.1.9 2.3v3.4c0 .3.2.7.8.6A12.3 12.3 0 0024 12.7 12.2 12.2 0 0012 .5z"/>
+        </svg>
+      </a>
+
+      <!-- Gmail -->
+      <a href="mailto:jwiteshoruganti07@gmail.com"
+         class="group w-14 h-14 rounded-full bg-white/10 hover:bg-white/20
+                flex items-center justify-center transition
+                hover:scale-110 hover:shadow-lg">
+
+        <svg class="w-7 h-7 text-white group-hover:text-red-400 transition"
+             fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24">
+          <path d="M4 4h16v16H4z"/>
+          <path d="M22 6l-10 7L2 6"/>
+        </svg>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/jwitesh-oruganti-13a2b1247"
+
+         target="_blank"
+         class="group w-14 h-14 rounded-full bg-white/10 hover:bg-white/20
+                flex items-center justify-center transition
+                hover:scale-110 hover:shadow-lg">
+
+        <svg class="w-7 h-7 text-white group-hover:text-blue-400 transition"
+             fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4.98 3.5C4.98 5 3.87 6 2.5 6S0 5 0 3.5 1.11 1 2.5 1s2.48 1 2.48 2.5zM.5 8h4V24h-4zM8 8h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6V24h-4v-7c0-1.7 0-3.8-2.3-3.8-2.3 0-2.7 1.8-2.7 3.7V24H8z"/>
+        </svg>
+      </a>
+
+  
+
+  </div>
+
+</footer>
+
+
+<script>
+const API="http://localhost:8000/api";
+
+async function loadProfile(){
+if(!localStorage.token){
+location="index.html";
+return;
+}
+
+const res=await fetch(API+"/me",{
+headers:{Authorization:localStorage.token}
+});
+
+if(!res.ok){
+logout();
+return;
+}
+
+const u=await res.json();
+
+userName.innerText=u.name;
+userEmail.innerText=u.email;
+navName.innerText=u.name;
+avatar.innerText=u.name[0].toUpperCase();
+
+setTimeout(()=>{
+document.querySelectorAll(".skill-bar").forEach(b=>{
+b.style.width=b.dataset.w;
+});
+},400);
+}
+
+function logout(){
+localStorage.clear();
+location="index.html";
+}
+
+loadProfile();
+
+
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const sections = document.querySelectorAll("section[id], footer[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  function activateNav() {
+
+    let scrollY = window.pageYOffset;
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 180; // navbar + spacing
+      const sectionHeight = section.offsetHeight;
+      const sectionId = section.getAttribute("id");
+
+      if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+
+        navLinks.forEach(link => {
+          link.classList.remove("active");
+
+          if (link.getAttribute("href") === "#" + sectionId) {
+            link.classList.add("active");
+          }
+
+        });
+
+      }
+    });
+  }
+
+  window.addEventListener("scroll", activateNav);
+  activateNav(); // run once on load
+
+});
+function toggleMenu(){
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+}
+
+</script>
+<script>
+const skillSection = document.querySelector("#skills");
+const revealEls = document.querySelectorAll(".reveal");
+
+function animateSkillsOnce() {
+
+  const bars = document.querySelectorAll(".skill-bar");
+  bars.forEach(bar => {
+    bar.style.width = bar.dataset.w;
+  });
+
+  // percent counter animation
+  document.querySelectorAll(".skill-percent").forEach(el => {
+    let target = +el.dataset.p;
+    let count = 0;
+
+    const step = () => {
+      count++;
+      el.innerText = count + "%";
+      if (count < target) requestAnimationFrame(step);
+    };
+    step();
+  });
+
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      // reveal cards
+      revealEls.forEach((el,i)=>{
+        setTimeout(()=> el.classList.add("show"), i*120);
+      });
+
+      animateSkillsOnce();
+      observer.disconnect(); // run only once
+    }
+
+  });
+},{ threshold: .35 });
+
+observer.observe(skillSection);
+</script>
+
+
+</body>
+</html>
