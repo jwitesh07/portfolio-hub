@@ -894,6 +894,13 @@ const observer = new IntersectionObserver(entries => {
 
 observer.observe(skillSection);
 </script>
+<script>
+  if (localStorage.token) {
+    loadProfile();
+  } else {
+    window.location = "index.html";
+  }
+</script>
 
 
 </body>

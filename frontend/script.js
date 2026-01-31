@@ -131,11 +131,12 @@ async function loadProfile() {
 
     const u = await res.json();
 
-    const nameEl = document.getElementById("user-name");
-    const emailEl = document.getElementById("user-email");
+    const nameEl = document.getElementById("userName");
+    const emailEl = document.getElementById("userEmail");
 
     if (nameEl) nameEl.innerText = u.name;
     if (emailEl) emailEl.innerText = u.email;
+
 
   } catch (err) {
     console.error(err);
