@@ -769,48 +769,6 @@ Secure backend services for news content, likes, comments, and video APIs.
 
 
 <script>
-const API="http://localhost:8000/api";
-
-async function loadProfile(){
-if(!localStorage.token){
-location="index.html";
-return;
-}
-
-const res=await fetch(API+"/me",{
-headers:{Authorization:localStorage.token}
-});
-
-if(!res.ok){
-logout();
-return;
-}
-
-const u=await res.json();
-
-userName.innerText=u.name;
-userEmail.innerText=u.email;
-navName.innerText=u.name;
-avatar.innerText=u.name[0].toUpperCase();
-
-setTimeout(()=>{
-document.querySelectorAll(".skill-bar").forEach(b=>{
-b.style.width=b.dataset.w;
-});
-},400);
-}
-
-function logout(){
-localStorage.clear();
-location="index.html";
-}
-
-loadProfile();
-
-
-
-</script>
-<script>
 document.addEventListener("DOMContentLoaded", function () {
 
   const sections = document.querySelectorAll("section[id], footer[id]");

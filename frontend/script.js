@@ -126,22 +126,36 @@ async function handleLogin(e) {
 async function loadProfile() {
   try {
     const res = await fetch(API + "/me", {
-      headers: { Authorization: localStorage.token }
+      headers: {
+        Authorization: localStorage.token
+      }
     });
+
+    if (!res.ok) throw new Error("Unauthorized");
 
     const u = await res.json();
 
+    // HERO
     const nameEl = document.getElementById("userName");
     const emailEl = document.getElementById("userEmail");
+    const avatar = document.getElementById("avatar");
+    const navName = document.getElementById("navName");
 
-    if (nameEl) nameEl.innerText = u.name;
-    if (emailEl) emailEl.innerText = u.email;
+    if (nameEl) nameEl.innerText = u.name || "";
+    if (emailEl) emailEl.innerText = u.email || "";
+    if (navName) navName.innerText = u.name || "";
 
+    if (avatar && u.name) {
+      avatar.innerText = u.name[0].toUpperCase();
+    }
 
   } catch (err) {
-    console.error(err);
+    console.error("Profile load failed:", err);
+    localStorage.clear();
+    window.location = "index.html";
   }
 }
+
 
 
 /* ---------- LOGOUT ---------- */
@@ -153,5 +167,20 @@ function logout() {
 
 /* ---------- DEFAULT TAB ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  switchTab("login");
+
+  // login page
+  if (window.location.pathname.endsWith("index.html")) {
+    switchTab("login");
+    return;
+  }
+
+  // portfolio page
+  if (window.location.pathname.includes("portfolio")) {
+    if (localStorage.token) {
+      loadProfile();
+    } else {
+      window.location = "index.html";
+    }
+  }
 });
+
